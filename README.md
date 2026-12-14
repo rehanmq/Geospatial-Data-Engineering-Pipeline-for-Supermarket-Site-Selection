@@ -26,6 +26,13 @@ Open [localhost:8501](http://localhost:8501). The first build downloads images a
 2. Increase the road-access weight and choose **Apply weights**. Check the new leader's score breakdown.
 3. Set minimum spacing to 3 km. Review how many distinct areas remain, then download the CSV with coordinates, weights and snapshot ID.
 
+<img width="1440" height="932" alt="Screenshot 2026-12-14 at 6 36 28 AM" src="https://github.com/user-attachments/assets/784fe1b3-635a-4476-90f8-ea48c84dffc3" />
+
+<img width="1440" height="932" alt="Screenshot 2026-12-14 at 6 36 17 AM" src="https://github.com/user-attachments/assets/5b305459-0cc3-49c1-a28f-fae506e90fd1" />
+
+<img width="1440" height="932" alt="Screenshot 2026-12-14 at 6 36 33 AM" src="https://github.com/user-attachments/assets/c75878a0-fd39-4e4a-8403-c02149c46be4" />
+
+
 ## Local architecture
 
 ```mermaid
