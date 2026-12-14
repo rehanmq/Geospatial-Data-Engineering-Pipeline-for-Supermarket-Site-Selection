@@ -1,0 +1,44 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgis
+    environment:
+      POSTGRES_DB: retail
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo_only}
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "work_mem=8MB",
+              "-c", "max_parallel_workers_per_gather=0", "-c", "jit=off"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d retail"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  app:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: retail
+      PGUSER: retail
+      PGPASSWORD: ${POSTGRES_PASSWORD:-local_demo_only}
+    volumes:
+      - .:/workspace
+    ports:
+      - "127.0.0.1:8501:8501"
+    command: ["sh", "-ec", "python -m src.pipeline bootstrap && exec python -m streamlit run app/dashboard.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      start_period: 90s
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

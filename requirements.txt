@@ -1,0 +1,15 @@
+numpy==2.2.6
+pandas==2.2.3
+geopandas==1.1.1
+pyogrio==0.11.1
+shapely==2.1.1
+pyproj==3.7.1
+pyarrow==19.0.1
+h3==4.3.1
+osmnx==2.0.6
+requests==2.32.5
+psycopg[binary]==3.2.9
+python-dotenv==1.1.1
+fsspec==2025.7.0
+streamlit==1.49.1
+pydeck==0.9.1
